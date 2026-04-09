@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BACKGROUND FULL */
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #032b2f, #021b1e);
+  height: 100vh;
+}
+
+/* CENTER CONTAINER */
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CARD */
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  background: #f2f2f2;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* TITLE */
+.login-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+/* INPUT */
+.login-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db; /* lebih soft */
+  border-radius: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  background: white; /* penting */
+  color: #333;
+}
+
+.login-input:focus {
+  border-color: #1fa2b6;
+  box-shadow: 0 0 0 2px rgba(31, 162, 182, 0.2);
+}
+
+/* BUTTON */
+.login-btn {
+  width: 100%;
+  padding: 10px;
+  background: #1fa2b6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #178a99;
+}
+
+/* FOOTER */
+.login-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 14px;
+}
+
+/* PLACEHOLDER FIX */
+.login-input::placeholder {
+  color: #888; /* abu soft */
+  opacity: 1; /* penting biar tidak pudar */
+}
+
+/* Optional: untuk semua browser */
+.login-input::-webkit-input-placeholder {
+  color: #888;
+}
+
+.login-input:-ms-input-placeholder {
+  color: #888;
+}
+
+/* DASHBOARD WRAPPER */
+.dashboard-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CARD */
+.dashboard-card {
+  width: 100%;
+  max-width: 420px;
+  background: #f2f2f2;
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+/* HEADER */
+.dashboard-header h1 {
+  font-size: 24px;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.dashboard-header p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* CONTENT */
+.dashboard-content {
+  font-size: 16px;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  width: 100%;
+  padding: 10px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+
+/* LOADING */
+.loading {
+  text-align: center;
+  color: white;
+  margin-top: 50px;
+}
+
+/* PASSWORD WRAPPER */
+.password-wrapper {
+  position: relative;
+}
+
+/* INPUT KHUSUS PASSWORD */
+.password-input {
+  padding-right: 40px; /* kasih space icon */
+}
+
+/* ICON MATA */
+.eye-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  user-select: none;
+  transition: 0.2s;
+}
+
+.eye-icon:hover {
+  color: #1fa2b6;
+}
+
+/* 🔥 FULLSCREEN LOADING OVERLAY */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(2, 27, 30, 0.85); /* gelap transparan */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* BOX DI TENGAH */
+.loading-box {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TEXT */
+.loading-box p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* SPINNER */
+.loading-spin {
+  animation: spin 1s linear infinite;
+  color: #1fa2b6;
+}
+
+.logout-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 9999;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+body.light {
+  background: linear-gradient(to right, #e0f2f1, #f8fafc);
+}
+
+/* card */
+body.light .login-card {
+  background: #ffffff;
+}
+
+/* title */
+body.light .login-title {
+  color: #222;
+}
+
+/* input */
+body.light .login-input {
+  background: #fff;
+  color: #333;
+}
+
+/* button */
+body.light .login-btn {
+  background: #0ea5a4;
+}
+
+body.light .login-btn:hover {
+  background: #0d9488;
+}
+
+body:not(.light) .login-card {
+  background: #e5e7eb;
+}
+
+body.light .dashboard-card {
+  background: #ffffff;
+}
+
+body.light .dashboard-header h1 {
+  color: #111;
+}
+
+body.light .dashboard-header p {
+  color: #555;
+}
+
+body.light .dashboard-content {
+  color: #333;
+}
+
+body:not(.light) .dashboard-card {
+  background: #e5e7eb;
+}
+
+body:not(.light) .theme-toggle {
+  background: #1f2937;
+  color: white;
+}
