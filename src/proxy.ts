@@ -7,7 +7,7 @@ export function proxy(req: any) {
   const cookieHeader = req.headers.get("cookie") || "";
   const token = cookieHeader
     .split("; ")
-    .find((row) => row.startsWith("token="))
+    .find((row: string) => row.startsWith("token="))
     ?.split("=")[1];
 
   // ✅ kalau sudah login jangan ke login lagi
