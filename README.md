@@ -1,36 +1,164 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Web Auth App – Simple Authentication System
 
-## Getting Started
+Aplikasi web sederhana untuk sistem autentikasi login menggunakan **Next.js + MySQL + JWT + HttpOnly Cookie**.
 
-First, run the development server:
+---
+
+## 📸 Preview
+
+### 🔐 Login Page
+- Form email & password
+- Show / Hide password
+- Error handling
+- Dark / Light mode
+
+### 📊 Dashboard
+- Protected route
+- Menampilkan user login
+- Logout system
+- Responsive (mobile & desktop)
+
+---
+
+## 🧰 Tech Stack
+
+### Frontend
+- Next.js (App Router)
+- React.js
+- Tailwind CSS
+- Lucide Icons
+
+### Backend
+- Next.js API Routes (Node.js)
+
+### Database
+- MySQL
+
+### Authentication
+- JWT (JSON Web Token)
+- HttpOnly Cookie
+
+### Security
+- bcrypt (password hashing)
+- Rate limiting (anti brute-force login)
+
+### Testing
+- Jest (Unit Test)
+
+### Deployment
+- Railway (App + MySQL)
+
+---
+
+## 🏗️ Arsitektur Project
+
+```
+src/
+│
+├── app/
+│   ├── login/
+│   ├── dashboard/
+│   ├── api/
+│   │   └── auth/
+│   │       ├── login
+│   │       ├── logout
+│   │       └── me
+│
+├── lib/
+│   ├── db.ts
+│   ├── jwt.ts
+│   ├── rate-limit.ts
+│
+├── tests/
+│   └── login.test.ts
+```
+
+---
+
+## 🔐 Authentication Flow
+
+1. User login → POST `/api/auth/login`
+2. Backend:
+   - Validasi input
+   - Cek user di database
+   - Compare password (bcrypt)
+   - Generate JWT
+   - Simpan ke HttpOnly cookie
+3. Redirect ke `/dashboard`
+4. Dashboard hanya bisa diakses jika token valid
+5. Logout → hapus cookie
+
+---
+
+## ⚙️ Cara Menjalankan di Lokal
+
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/username/web-auth-app.git
+cd web-auth-app
+```
+
+### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+### 3. Setup Database MySQL
+
+```sql
+CREATE DATABASE auth_db;
+```
+
+### 4. Import Database
+
+```bash
+mysql -u root -p auth_db < auth_db.sql
+```
+
+### 5. Setup Environment
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASS=your_password
+DB_NAME=auth_db
+DB_PORT=3306
+
+JWT_SECRET=your_secret_key
+```
+
+### 6. Jalankan Project
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000/login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🔑 Akun Login
 
-To learn more about Next.js, take a look at the following resources:
+admin@gmail.com / 123456  
+user1@gmail.com / 123456  
+user2@gmail.com / 123456  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🧪 Unit Test
 
-## Deploy on Vercel
+```bash
+npm run test
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🌐 Production
+
+https://webauth-production-e3a0.up.railway.app/login
+
+---
