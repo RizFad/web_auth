@@ -77,10 +77,13 @@ export async function POST(req: Request) {
     response.headers.set("Set-Cookie", cookie);
 
     return response;
-  } catch (error) {
-    console.log(error);
+  } catch (error: any) {
+    console.error("LOGIN ERROR:", error);
+
     return NextResponse.json(
-      { message: "Internal server error" },
+      {
+        message: error.message || "Internal server error",
+      },
       { status: 500 }
     );
   }
