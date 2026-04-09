@@ -33,7 +33,7 @@ export default function Dashboard() {
   };
 
   const fetchUser = async () => {
-    const res = await fetch("http://localhost:3000/api/auth/me", {
+    const res = await fetch("/api/auth/me", {
       credentials: "include",
     });
 
@@ -50,7 +50,7 @@ export default function Dashboard() {
     setLoadingLogout(true);
 
     try {
-      await fetch("http://localhost:3000/api/auth/logout", {
+      await fetch("/api/auth/logout", {
         method: "POST",
         credentials: "include",
       });
